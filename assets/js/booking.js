@@ -305,12 +305,36 @@
   /* ------------------------------------------------------------
      Step 5: proof of payment
   ------------------------------------------------------------ */
+  /* Compress image proofs client-side so phone photos always fit the
+     4 MB upload cap (Vercel request limit). PDFs pass through untouched. */
+  function compressProof(file) {
+    return new Promise(function (resolve) {
+      if (file.type.indexOf('image/') !== 0 || file.size <= 2 * 1024 * 1024) return resolve(file);
+      var img = new Image();
+      img.onload = function () {
+        var max = 1600, w = img.width, h = img.height;
+        var scale = Math.min(1, max / Math.max(w, h));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(function (blob) {
+          URL.revokeObjectURL(img.src);
+          resolve(blob && blob.size < file.size
+            ? new File([blob], file.name.replace(/\.\w+$/, '.jpg'), { type: 'image/jpeg' })
+            : file);
+        }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function () { resolve(file); };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
   window.proofFileChosen = function (input) {
     var f = input.files[0];
     if (!f) return;
-    if (f.size > 4 * 1024 * 1024) {
+    if (f.size > 8 * 1024 * 1024) {
       input.value = '';
-      showErr('proofError', 'File is too large — maximum 4 MB.');
+      showErr('proofError', 'File is too large — please use a photo or PDF under 8 MB.');
       return;
     }
     $('#proofLabel').textContent = f.name;
@@ -337,12 +361,13 @@
     var btn = $('#proofBtn');
     btn.disabled = true; btn.textContent = 'Uploading…';
 
-    var fd = new FormData();
-    fd.append('ref', bookingRef);
-    fd.append('payment_method', payMethod);
-    fd.append('proof', f);
-
-    fetch('api/proof.php', { method: 'POST', body: fd })
+    compressProof(f).then(function (proofFile) {
+      var fd = new FormData();
+      fd.append('ref', bookingRef);
+      fd.append('payment_method', payMethod);
+      fd.append('proof', proofFile);
+      return fetch('api/proof.php', { method: 'POST', body: fd });
+    })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.ok) throw new Error('unavailable');
