@@ -230,35 +230,54 @@ export function bookingPage(b) {
 }
 
 export function roomsPage(rooms) {
-  const trs = rooms.map(r => {
+  const cards = rooms.map(r => {
     const disc = r.original_rate > 0 ? Math.round((1 - r.promo_rate / r.original_rate) * 100) : 0;
-    return `<tr>
-      <td><span class="g-name">${esc(r.display_name || r.name)}</span><br><span class="g-sub">${esc(r.slug)}</span></td>
-      <td><span class="g-sub">${esc(r.wing)}</span></td>
-      <td class="num"><input type="number" step="0.01" min="0" class="f-input" style="width:130px;margin-left:auto;text-align:right;padding:8px 11px"
-          name="room[${r.id}][original_rate]" value="${esc(r.original_rate)}"></td>
-      <td class="num"><input type="number" step="0.01" min="0" class="f-input" style="width:130px;margin-left:auto;text-align:right;padding:8px 11px"
-          name="room[${r.id}][promo_rate]" value="${esc(r.promo_rate)}"></td>
-      <td><span class="ref-chip" style="background:var(--gold-50);color:var(--gold-dark);border-color:#EBD9A8">−${disc}%</span></td>
-      <td style="text-align:center"><label class="switch"><input type="checkbox"
-          name="room[${r.id}][is_bookable]" ${r.is_bookable ? 'checked' : ''}><span class="tr"></span></label></td>
-    </tr>`;
+    const img = r.has_img
+      ? `/api/room-img.php?slug=${encodeURIComponent(r.slug)}&v=${r.image_ver || 0}`
+      : '/' + String(r.image || '').replace(/^\/+/, '');
+    return `
+  <form method="post" action="/admin/rooms.php" enctype="multipart/form-data" class="card room-edit">
+    <input type="hidden" name="room_id" value="${r.id}">
+    <div class="room-edit-photo">
+      <img src="${esc(img)}" alt="" loading="lazy">
+      ${r.has_img ? '<span class="room-edit-badge">custom</span>' : ''}
+    </div>
+    <div class="card-body">
+      <div class="f-row">
+        <div class="f-field"><label class="f-label">Page title (name)</label>
+          <input name="name" class="f-input" value="${esc(r.name)}"></div>
+        <div class="f-field"><label class="f-label">Booking card label</label>
+          <input name="display_name" class="f-input" value="${esc(r.display_name)}"></div>
+      </div>
+      <div class="f-field"><label class="f-label">Wing / category</label>
+        <input name="wing" class="f-input" value="${esc(r.wing)}"></div>
+      <div class="f-field"><label class="f-label">Spec line (booking card)</label>
+        <input name="description" class="f-input" value="${esc(r.description)}"></div>
+      <div class="f-row">
+        <div class="f-field"><label class="f-label">Original rate (PHP)</label>
+          <input type="number" step="0.01" min="0" name="original_rate" class="f-input" value="${esc(r.original_rate)}"></div>
+        <div class="f-field"><label class="f-label">Promo rate (PHP) — charged</label>
+          <input type="number" step="0.01" min="0" name="promo_rate" class="f-input" value="${esc(r.promo_rate)}"></div>
+      </div>
+      <div class="f-row" style="align-items:center;">
+        <span class="ref-chip" style="background:var(--gold-50);color:var(--gold-dark);border-color:#EBD9A8">−${disc}% off</span>
+        <label class="switch" style="margin-left:auto"><input type="checkbox" name="is_bookable" ${r.is_bookable ? 'checked' : ''}><span class="tr"></span></label>
+        <span class="g-sub">Bookable</span>
+      </div>
+      <div class="f-field" style="margin-top:10px;"><label class="f-label">Room photo (JPG/PNG/WebP — compressed automatically)</label>
+        <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="f-input room-img-input"></div>
+      ${r.has_img ? `<label class="f-check"><input type="checkbox" name="remove_img" value="1"> Remove custom photo (use default)</label>` : ''}
+      <button class="btn-x btn-gold" style="width:100%;margin-top:14px;"><i class="bi bi-check2"></i>Save ${esc(r.name)}</button>
+    </div>
+  </form>`;
   }).join('');
   return `
   <div class="page-head">
-    <div><h2>Room Rates</h2><div class="sub">Promo rate is what guests are charged per night — changes apply immediately</div></div>
+    <div><h2>Rooms &amp; Rates</h2><div class="sub">Edit each room and save — changes go live immediately</div></div>
     <div class="actions"><a class="btn-x btn-ghost sm" href="/booking.html" target="_blank"><i class="bi bi-eye"></i>Preview booking page</a></div>
   </div>
-  <form method="post" action="/admin/rooms.php">
-  <div class="card"><div class="card-body flush"><div class="tbl-wrap">
-    <table class="tbl"><thead><tr>
-      <th>Room</th><th>Wing</th><th class="num">Original rate (PHP)</th>
-      <th class="num">Promo rate (PHP)</th><th>Discount</th><th style="text-align:center">Bookable</th>
-    </tr></thead><tbody>${trs}</tbody></table>
-  </div></div></div>
-  <div class="save-bar"><button class="btn-x btn-gold"><i class="bi bi-check2"></i>Save all rates</button>
-    <span class="note">Guests see the promo rate; rooms switched off are hidden from the booking options.</span></div>
-  </form>`;
+  <div class="room-grid">${cards}</div>
+  <p class="form-note" style="margin-top:14px;">Slug: fixed per room · Rooms switched off are hidden from booking options.</p>`;
 }
 
 export function messagesPage(rows) {

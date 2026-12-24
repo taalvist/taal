@@ -55,4 +55,48 @@
       setTimeout(function () { b.textContent = t; }, 1200);
     });
   });
+
+  /* Room photo inputs — compress client-side (Vercel's 4.5 MB body cap)
+     and preview the new photo instantly in the card. */
+  function compressImage(file) {
+    return new Promise(function (resolve) {
+      if (file.type.indexOf('image/') !== 0 || file.size <= 2 * 1024 * 1024) return resolve(file);
+      var img = new Image();
+      img.onload = function () {
+        var max = 1920, w = img.width, h = img.height;
+        var scale = Math.min(1, max / Math.max(w, h));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(function (blob) {
+          URL.revokeObjectURL(img.src);
+          resolve(blob && blob.size < file.size
+            ? new File([blob], file.name.replace(/\.\w+$/, '.jpg'), { type: 'image/jpeg' })
+            : file);
+        }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function () { resolve(file); };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  $$('.room-img-input').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var f = input.files && input.files[0];
+      if (!f) return;
+      if (f.size > 8 * 1024 * 1024) {
+        input.value = '';
+        alert('Photo is too large — please use an image under 8 MB.');
+        return;
+      }
+      var preview = input.closest('.room-edit') && input.closest('.room-edit').querySelector('.room-edit-photo img');
+      if (preview) preview.src = URL.createObjectURL(f);
+      compressImage(f).then(function (compressed) {
+        if (compressed === f) return;
+        var dt = new DataTransfer();
+        dt.items.add(compressed);
+        input.files = dt.files;
+      });
+    });
+  });
 })();

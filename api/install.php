@@ -34,9 +34,13 @@ $schema = [
    slug VARCHAR(80) UNIQUE,
    name VARCHAR(160), display_name VARCHAR(160), wing VARCHAR(120),
    description VARCHAR(300), image VARCHAR(300),
+   image_data LONGBLOB NULL, image_mime VARCHAR(80) NULL, image_ver INT NULL,
    original_rate DECIMAL(10,2) DEFAULT 0, promo_rate DECIMAL(10,2) DEFAULT 0,
    is_bookable TINYINT DEFAULT 1, sort INT DEFAULT 0
  ) ENGINE=InnoDB",
+"ALTER TABLE rooms ADD COLUMN IF NOT EXISTS image_data LONGBLOB NULL",
+"ALTER TABLE rooms ADD COLUMN IF NOT EXISTS image_mime VARCHAR(80) NULL",
+"ALTER TABLE rooms ADD COLUMN IF NOT EXISTS image_ver INT NULL",
 "CREATE TABLE IF NOT EXISTS bookings (
    id INT AUTO_INCREMENT PRIMARY KEY,
    ref VARCHAR(40) UNIQUE,

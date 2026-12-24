@@ -24,6 +24,9 @@ CREATE TABLE IF NOT EXISTS rooms (
   wing          VARCHAR(120),
   description   VARCHAR(300),
   image         VARCHAR(300),
+  image_data    LONGBLOB NULL,             -- admin-uploaded photo (serverless has no fs)
+  image_mime    VARCHAR(80) NULL,
+  image_ver     INT NULL,                  -- cache-bust token, bumped on upload
   original_rate DECIMAL(10,2) DEFAULT 0,
   promo_rate    DECIMAL(10,2) DEFAULT 0,
   is_bookable   TINYINT DEFAULT 1,

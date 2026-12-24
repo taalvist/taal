@@ -111,22 +111,38 @@ export default async function handler(req, res) {
 
     if (page === 'rooms') {
       if (req.method === 'POST') {
-        const { fields } = await parseForm(req);
-        const re = /^room\[(\d+)\]\[(\w+)\]$/;
-        const grouped = {};
-        for (const [k, val] of Object.entries(fields)) {
-          const m = re.exec(k); if (!m) continue;
-          (grouped[m[1]] ||= {})[m[2]] = val;
+        const { fields, files } = await parseForm(req);
+        const id = Number(fields.room_id) || 0;
+        const name = String(fields.name || '').trim();
+        await pool().query(
+          `UPDATE rooms SET name=?, display_name=?, wing=?, description=?,
+             original_rate=?, promo_rate=?, is_bookable=? WHERE id=?`,
+          [name, String(fields.display_name || '').trim(), String(fields.wing || '').trim(),
+           String(fields.description || '').trim(),
+           Math.max(0, Number(fields.original_rate) || 0), Math.max(0, Number(fields.promo_rate) || 0),
+           fields.is_bookable ? 1 : 0, id]);
+        if (fields.remove_img) {
+          await pool().query('UPDATE rooms SET image_data=NULL, image_mime=NULL, image_ver=NULL WHERE id=?', [id]);
         }
-        for (const [id, r] of Object.entries(grouped)) {
-          await pool().query('UPDATE rooms SET original_rate=?, promo_rate=?, is_bookable=? WHERE id=?',
-            [Math.max(0, Number(r.original_rate) || 0), Math.max(0, Number(r.promo_rate) || 0), r.is_bookable ? 1 : 0, Number(id)]);
+        const img = files.image;
+        if (img && img.data && !img.tooBig) {
+          const ok = ['image/jpeg', 'image/png', 'image/webp'].includes(img.mime);
+          if (ok) {
+            await pool().query('UPDATE rooms SET image_data=?, image_mime=?, image_ver=? WHERE id=?',
+              [img.data, img.mime, Math.floor(Date.now() / 1000), id]);
+          } else {
+            setFlash(res, 'Saved — but the photo was skipped (use JPG, PNG or WebP).', true);
+            return redirect(res, '/admin/rooms.php');
+          }
         }
-        setFlash(res, 'Room rates saved — live on the booking page.');
+        setFlash(res, `Room "${fields.display_name || name}" saved — live on the site.`);
         return redirect(res, '/admin/rooms.php');
       }
-      const [rooms] = await pool().query('SELECT * FROM rooms ORDER BY sort ASC, id ASC');
-      return html(res, V.layout({ title: 'Room Rates', active: 'rooms', crumb: 'Pricing & availability shown to guests', ...ctx, body: V.roomsPage(rooms) }));
+      const [rooms] = await pool().query(
+        `SELECT id, slug, name, display_name, wing, description, image, image_ver,
+                (image_data IS NOT NULL) AS has_img, original_rate, promo_rate, is_bookable
+         FROM rooms ORDER BY sort ASC, id ASC`);
+      return html(res, V.layout({ title: 'Rooms & Rates', active: 'rooms', crumb: 'Names, photos, pricing & availability shown to guests', ...ctx, body: V.roomsPage(rooms) }));
     }
 
     if (page === 'settings') {

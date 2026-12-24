@@ -97,7 +97,12 @@ Login at `http://localhost/taal/admin/` (credentials printed by the installer).
   stay info, guest contact, the uploaded proof of payment, and lets you set the
   status to pending / confirmed / declined / cancelled.
 - **Messages** — contact-form enquiries.
-- **Room Rates** — edit original/promo rates and bookable flag; live instantly.
+- **Rooms & Rates** — per-room cards: page title, booking label, wing, spec
+  line, original/promo rates, bookable toggle, and photo upload. Photos are
+  stored in the DB (`rooms.image_data`) and streamed via `api/room-img.php`
+  (works on serverless too); uploads are compressed client-side. Changes are
+  patched live onto the booking page, rooms index cards and room detail pages
+  (hero, gallery, rate panel) via `applyRooms()` in `main.js`.
 - **Settings**
   - *Payment*: bank name/branch/account, GCash name/number, QR image upload
   - *Contact*: reservations email, landline, mobile, WhatsApp, address —

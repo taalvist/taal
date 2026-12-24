@@ -491,4 +491,59 @@
       .then(function (d) { applySettings(d && d.ok && d.settings ? d.settings : FALLBACK_SETTINGS); })
       .catch(function () { applySettings(FALLBACK_SETTINGS); });
   })();
+
+  /* Patch room cards / detail pages with live room data (name, photo, rates)
+     so admin edits reflect on static pages. Cards are found via their
+     ?room=slug book links — no markup changes needed. */
+  (function applyRooms() {
+    var detailSlug = (location.pathname.match(/rooms\/([^/]+)\.html/) || [])[1];
+    var hasCards = document.querySelector('.lux-card a[href*="room="]');
+    if (!detailSlug && !hasCards) return;
+    var css = document.querySelector('link[href*="assets/css/style.css"]');
+    var base = css ? css.getAttribute('href').replace(/assets\/css\/style\.css.*$/, '') : '';
+    var fmt = function (n) { return 'PHP ' + Number(n).toLocaleString('en-US'); };
+    var imgUrl = function (r) { return base + String(r.image || '').replace(/^\/+/, ''); };
+    fetch(base + 'api/rooms.php', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) return;
+        var map = {};
+        d.rooms.forEach(function (r) { map[r.slug] = r; });
+
+        /* room detail page */
+        var r = detailSlug && map[detailSlug];
+        if (r) {
+          var hero = document.querySelector('.page-hero-bg');
+          if (hero && r.image) hero.style.backgroundImage = 'url("' + imgUrl(r) + '")';
+          var main = document.querySelector('img[data-main]');
+          if (main && r.image) main.src = imgUrl(r);
+          var h1 = document.querySelector('.page-hero h1');
+          if (h1 && r.name) h1.textContent = r.name;
+          var old = document.querySelector('.rp-old');
+          if (old && r.original_rate) old.textContent = fmt(r.original_rate);
+          var nu = document.querySelector('.rp-new');
+          if (nu && r.promo_rate) nu.innerHTML = fmt(r.promo_rate) + ' <span class="rp-per">/ night</span>';
+          var lbl = document.querySelector('.rp-label');
+          if (lbl && r.original_rate > 0 && r.promo_rate < r.original_rate)
+            lbl.textContent = Math.round((1 - r.promo_rate / r.original_rate) * 100) + '% Off Promo';
+        }
+
+        /* index / featured cards */
+        document.querySelectorAll('.lux-card').forEach(function (card) {
+          var a = card.querySelector('a[href*="room="]');
+          var slug = a && (a.href.match(/room=([a-z0-9-]+)/) || [])[1];
+          var cr = slug && map[slug];
+          if (!cr) return;
+          var img = card.querySelector('.lux-card-img img');
+          if (img && cr.image) img.src = imgUrl(cr);
+          var t = card.querySelector('.lux-card-title');
+          if (t && cr.name) t.textContent = cr.name;
+          var w = card.querySelector('.lux-card-wing');
+          if (w && cr.wing) w.textContent = cr.wing;
+          var p = card.querySelector('.lux-card-price');
+          if (p && cr.promo_rate) p.innerHTML = '<small>From</small>' + fmt(cr.promo_rate);
+        });
+      })
+      .catch(function () {});
+  })();
 })();
