@@ -11,16 +11,15 @@ define('DB_PASS', '');
 define('DB_NAME', 'taal_vista');
 
 /* --- SMTP (outgoing email) ---
-   For Gmail: create an App Password (Google Account → Security →
-   2-Step Verification → App passwords) and enter it below, OR
-   enter the same values in Admin → Settings → Email.
-   Host: smtp.gmail.com  Port: 587  Encryption: STARTTLS       */
-define('SMTP_HOST', '');          // e.g. smtp.gmail.com
-define('SMTP_PORT', 587);
-define('SMTP_USER', '');          // e.g. troydates4@gmail.com
-define('SMTP_PASS', '');          // Gmail App Password (16 chars)
-define('SMTP_FROM', 'no-reply@taalvistahotel-ph.com');
-define('SMTP_FROM_NAME', 'Taal Vista Hotel');
+   Real credentials live in the DB settings table (editable in
+   Admin → Settings → Email) or environment variables — never
+   commit secrets to this file. */
+define('SMTP_HOST', getenv('SMTP_HOST') ?: '');
+define('SMTP_PORT', (int)(getenv('SMTP_PORT') ?: 587));
+define('SMTP_USER', getenv('SMTP_USER') ?: '');
+define('SMTP_PASS', getenv('SMTP_PASS') ?: '');
+define('SMTP_FROM', getenv('SMTP_FROM') ?: 'no-reply@taalvistahotel-ph.com');
+define('SMTP_FROM_NAME', getenv('SMTP_FROM_NAME') ?: 'Taal Vista Hotel');
 
 /* If SMTP is not configured, PHP mail() is used as fallback. */
 

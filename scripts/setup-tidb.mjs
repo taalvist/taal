@@ -51,7 +51,7 @@ const settings = {
   youtube_url: '', twitter_url: '', tripadvisor_url: '',
   smtp_host: process.env.SMTP_HOST || 'smtp.gmail.com',
   smtp_port: process.env.SMTP_PORT || '587',
-  smtp_user: process.env.SMTP_USER || '', smtp_pass: '',
+  smtp_user: process.env.SMTP_USER || '', smtp_pass: process.env.SMTP_PASS || '',
   smtp_from: process.env.SMTP_FROM || 'no-reply@taalvistahotel-ph.com',
   smtp_from_name: process.env.SMTP_FROM_NAME || 'Taal Vista Hotel',
 };

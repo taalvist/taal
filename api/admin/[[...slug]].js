@@ -26,9 +26,10 @@ function getFlash(req, res) {
 export default async function handler(req, res) {
   try {
     const url = new URL(req.url, 'http://x');
-    let slug = req.query.slug ?? [];
-    if (typeof slug === 'string') slug = [slug];
-    let page = (slug[0] || 'index').replace(/\.php$/, '') || 'index';
+    // Derive the page from the path itself — rewrite destinations like
+    // /api/admin/login.php arrive here whether or not Vercel populates slug.
+    let seg = url.pathname.replace(/^\/(?:api\/)?admin\/?/, '').replace(/\.php$/, '');
+    let page = seg.split('/')[0] || 'index';
     const q = url.searchParams;
     const user = adminUser(req);
 
