@@ -1,0 +1,145 @@
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('assets/images/hotel-exterior.jpg')"></div>
+  <div class="container">
+    <ul class="breadcrumb-lux"><li><a href="index.html">Home</a></li><li class="current">Contact</li></ul>
+    <span class="eyebrow eyebrow--light mt-3">Get in Touch</span>
+    <h1>Contact <em class="italic-accent">Us</em></h1>
+    <p class="lead-serif">Whether you have questions about our rooms, dining, events, or anything else,
+      our team is ready to assist you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5 reveal">
+        <span class="eyebrow">Reach Us</span>
+        <h2>We'd Love to Hear <span class="italic-accent">From You</span></h2>
+        <div class="mt-4">
+          <div class="contact-item">
+            <div class="ci-icon"><i class="bi bi-geo-alt"></i></div>
+            <div><h6>Address</h6><p>Kilometer 60, Aguinaldo Highway<br>Tagaytay City 4120, Philippines</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="bi bi-telephone"></i></div>
+            <div><h6>Phone</h6><a href="tel:+6327917825" data-contact="landline" data-contact-href="tel:landline">+63 2 7917 8225</a><a href="tel:+639178091254" data-contact="mobile_number" data-contact-suffix=" (Room Reservations)" data-contact-href="tel:mobile_number">+63 917 809 1254 (Room Reservations)</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="bi bi-envelope"></i></div>
+            <div><h6>Email</h6><a href="mailto:reservations@taalvista-hotels.com" data-contact="reservations_email" data-contact-href="mailto:reservations_email">reservations@taalvista-hotels.com</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="bi bi-clock"></i></div>
+            <div><h6>Front Desk Hours</h6><p>Open 24 hours, 7 days a week</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="bi bi-share"></i></div>
+            <div><h6>Follow Us</h6>
+              <div class="footer-social mt-2">
+                <a href="https://facebook.com/taalvistahotel" target="_blank" rel="noopener" aria-label="Facebook" data-social="facebook_url" style="border-color:var(--border);color:var(--primary);"><i class="bi bi-facebook"></i></a>
+                <a href="https://instagram.com/taalvistahotel" target="_blank" rel="noopener" aria-label="Instagram" data-social="instagram_url" style="border-color:var(--border);color:var(--primary);"><i class="bi bi-instagram"></i></a>
+                <a href="https://wa.me/639178091254" target="_blank" rel="noopener" aria-label="WhatsApp" data-contact-href="whatsapp:whatsapp_number" style="border-color:var(--border);color:var(--primary);"><i class="bi bi-whatsapp"></i></a>
+                <a href="#" target="_blank" rel="noopener" aria-label="YouTube" data-social="youtube_url" style="display:none"><i class="bi bi-youtube"></i></a>
+                <a href="#" target="_blank" rel="noopener" aria-label="X" data-social="twitter_url" style="display:none"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" target="_blank" rel="noopener" aria-label="Tripadvisor" data-social="tripadvisor_url" style="display:none"><i class="bi bi-map"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal reveal-delay-1">
+        <div class="contact-form-card">
+          <span class="eyebrow">Message Us</span>
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.5rem;">Send Us a Message</h4>
+          <div id="contactSuccess" class="alert alert-success mt-3" style="display:none;border-radius:0;" role="alert">
+            Thank you! Your message has been sent. We will get back to you within 24 hours.</div>
+          <div id="contactError" class="alert alert-danger mt-3" style="display:none;border-radius:0;" role="alert"></div>
+          <form id="contactForm" class="mt-3" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="cfName">Full Name *</label>
+                <input type="text" class="form-control" id="cfName" name="name" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="cfEmail">Email Address *</label>
+                <input type="email" class="form-control" id="cfEmail" name="email" required>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="cfPhone">Phone Number</label>
+                <input type="tel" class="form-control" id="cfPhone" name="phone">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="cfSubject">Subject *</label>
+                <select class="form-select" id="cfSubject" name="subject" required>
+                  <option value="" selected disabled>Select a subject</option>
+                  <option>Room Reservation</option>
+                  <option>Dining Reservation</option>
+                  <option>Spa Booking</option>
+                  <option>Wedding Inquiry</option>
+                  <option>Meeting / Event Inquiry</option>
+                  <option>General Inquiry</option>
+                  <option>Feedback</option>
+                </select>
+                <div class="invalid-feedback">Please select a subject.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="cfMessage">Message *</label>
+                <textarea class="form-control" id="cfMessage" name="message" rows="5" required></textarea>
+                <div class="invalid-feedback">Please enter your message.</div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-lux btn-lux--gold w-100">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" id="rfp">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7 reveal">
+        <span class="eyebrow">Events &amp; Functions</span>
+        <h2>Request for <span class="italic-accent">Proposal</span></h2>
+        <p style="color:var(--text-light);">Planning a wedding, corporate event, or social celebration?
+          Send us your event details and our experienced events team will get back to you with a
+          customized proposal within 24 hours.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="mailto:reservations@taalvista-hotels.com?subject=Event%20RFP" class="btn-lux btn-lux--green">Email Your RFP</a>
+          <a href="events.html" class="btn-lux btn-lux--outline">View Event Spaces</a>
+        </div>
+      </div>
+      <div class="col-lg-5 reveal reveal-delay-1">
+        <div class="contact-form-card" style="background:var(--primary);border-color:var(--primary);">
+          <h5 style="color:var(--gold-light);letter-spacing:2px;text-transform:uppercase;font-size:11px;margin-bottom:20px;">Events Contact</h5>
+          <div class="contact-item" style="border-color:rgba(255,255,255,.14);">
+            <div class="ci-icon" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:var(--gold-light);"><i class="bi bi-telephone"></i></div>
+            <div><h6 style="color:rgba(255,255,255,.55);">Phone</h6><a href="tel:+6327917825" style="color:#fff;" data-contact="landline" data-contact-href="tel:landline">+63 2 7917 8225</a></div>
+          </div>
+          <div class="contact-item" style="border-color:rgba(255,255,255,.14);">
+            <div class="ci-icon" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:var(--gold-light);"><i class="bi bi-envelope"></i></div>
+            <div><h6 style="color:rgba(255,255,255,.55);">Email</h6><a href="mailto:reservations@taalvista-hotels.com" style="color:#fff;word-break:break-word;" data-contact="reservations_email" data-contact-href="mailto:reservations_email">reservations@taalvista-hotels.com</a></div>
+          </div>
+          <div class="contact-item" style="border-color:rgba(255,255,255,.14);">
+            <div class="ci-icon" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:var(--gold-light);"><i class="bi bi-clock"></i></div>
+            <div><h6 style="color:rgba(255,255,255,.55);">Response Time</h6><p style="color:#fff;">Within 24 hours</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="map-frame reveal">
+      <iframe title="Taal Vista Hotel location map" loading="lazy"
+        src="https://www.google.com/maps?q=Taal+Vista+Hotel,+Tagaytay&output=embed"></iframe>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+{
+  "name": "taal-vista-hotel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "busboy": "^1.6.0",
+    "mysql2": "^3.11.5",
+    "nodemailer": "^6.9.16"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-tidb.mjs",
+    "dev": "vercel dev"
+  }
+}

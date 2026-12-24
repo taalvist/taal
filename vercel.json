@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/rooms.php",    "destination": "/api/rooms" },
+    { "source": "/api/settings.php", "destination": "/api/settings" },
+    { "source": "/api/book.php",     "destination": "/api/book" },
+    { "source": "/api/proof.php",    "destination": "/api/proof" },
+    { "source": "/api/contact.php",  "destination": "/api/contact" },
+    { "source": "/api/qr.php",       "destination": "/api/qr" },
+    { "source": "/admin",            "destination": "/api/admin" },
+    { "source": "/admin/",           "destination": "/api/admin" },
+    { "source": "/admin/:path*",     "destination": "/api/admin/:path*" }
+  ]
+}

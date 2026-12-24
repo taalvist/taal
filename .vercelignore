@@ -1,0 +1,12 @@
+# PHP backend is for local XAMPP dev only — never deploy PHP source
+api/**/*.php
+api/lib/
+api/config.php
+api/.installed
+admin/**/*.php
+# Dev tooling / source fragments
+tools/
+src/
+uploads/
+*.jar
+README.md

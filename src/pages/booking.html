@@ -1,0 +1,240 @@
+<!-- ======================= BOOKING HERO ======================= -->
+<section class="page-hero" style="padding:150px 0 70px;">
+  <div class="page-hero-bg" style="background-image:url('assets/images/hotel-view.jpg')"></div>
+  <div class="container text-center">
+    <span class="eyebrow eyebrow--light eyebrow--center justify-content-center">Direct Booking · 50% Off — Limited Time</span>
+    <h1>Reserve Your <em class="italic-accent">Stay</em></h1>
+    <p class="lead-serif mx-auto" style="max-width:600px;">Enjoy <strong style="color:var(--gold-light);">50% off all room
+        rates</strong> when you book directly through our website. Best rate guaranteed — no hidden fees.</p>
+    <div class="d-flex justify-content-center flex-wrap gap-4 mt-4">
+      <span style="color:rgba(255,255,255,.8);font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;"><i class="bi bi-shield-check text-gold me-2"></i>Best Rate Guarantee</span>
+      <span style="color:rgba(255,255,255,.8);font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;"><i class="bi bi-lock text-gold me-2"></i>Secure Booking</span>
+      <span style="color:rgba(255,255,255,.8);font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;"><i class="bi bi-headset text-gold me-2"></i>24/7 Support</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BOOKING FLOW ======================= -->
+<section class="section section--cream" style="padding-top:60px;">
+  <div class="container">
+
+    <div class="bk-steps" aria-label="Booking progress">
+      <div class="bk-step-tab current" data-step="dates"><span class="num d-inline-flex mx-auto">1</span><br>Dates &amp; Guests</div>
+      <div class="bk-step-tab" data-step="room"><span class="num d-inline-flex mx-auto">2</span><br>Room</div>
+      <div class="bk-step-tab" data-step="details"><span class="num d-inline-flex mx-auto">3</span><br>Details</div>
+      <div class="bk-step-tab" data-step="payment"><span class="num d-inline-flex mx-auto">4</span><br>Payment</div>
+      <div class="bk-step-tab" data-step="confirm"><span class="num d-inline-flex mx-auto">5</span><br>Confirm</div>
+    </div>
+
+    <div id="packageNote" class="bk-form-err" style="background:#fdf6e3;border-color:var(--gold);color:var(--primary);"></div>
+    <div id="spaNote" class="bk-form-err" style="background:#fdf6e3;border-color:var(--gold);color:var(--primary);margin-bottom:20px;"></div>
+
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-8">
+
+        <!-- Step 1: Dates & Guests -->
+        <div class="bk-panel mb-4">
+          <h3><span class="text-gold me-2">01.</span>Select Dates &amp; Guests</h3>
+          <div class="row g-3 mt-1">
+            <div class="col-md-6">
+              <label class="bk-label" for="bookCheckin">Check-In Date</label>
+              <div class="tv-cal-field">
+                <input type="text" class="bk-ctrl" id="bookCheckin" data-checkin placeholder="Select date" autocomplete="off">
+                <i class="bi bi-calendar3 tv-cal-icon"></i>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="bk-label" for="bookCheckout">Check-Out Date</label>
+              <div class="tv-cal-field">
+                <input type="text" class="bk-ctrl" id="bookCheckout" data-checkout placeholder="Select date" autocomplete="off">
+                <i class="bi bi-calendar3 tv-cal-icon"></i>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="bk-label" for="bkAdults">Adults</label>
+              <select class="bk-ctrl" id="bkAdults" data-adults>
+                <option value="1">1 Adult</option>
+                <option value="2" selected>2 Adults</option>
+                <option value="3">3 Adults</option>
+                <option value="4">4 Adults</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="bk-label" for="bkChildren">Children</label>
+              <select class="bk-ctrl" id="bkChildren" data-children>
+                <option value="0" selected>0 Children</option>
+                <option value="1">1 Child</option>
+                <option value="2">2 Children</option>
+                <option value="3">3 Children</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="bk-label" for="bkRooms">Rooms</label>
+              <select class="bk-ctrl" id="bkRooms" data-rooms>
+                <option value="1" selected>1 Room</option>
+                <option value="2">2 Rooms</option>
+                <option value="3">3 Rooms</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Room -->
+        <div class="bk-panel mb-4">
+          <h3><span class="text-gold me-2">02.</span>Choose Your Room</h3>
+          <div id="roomOptions" class="mt-3">
+            <p class="text-center py-4" style="color:var(--text-light);"><i class="bi bi-arrow-repeat"></i> Loading available rooms…</p>
+          </div>
+          <div class="text-center mt-3">
+            <a href="rooms.html" class="link-arrow">View All Room Types <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Step 3: Guest details -->
+        <div class="bk-panel mb-4">
+          <h3><span class="text-gold me-2">03.</span>Guest Details</h3>
+          <div class="row g-3 mt-1">
+            <div class="col-md-6">
+              <label class="bk-label" for="gFirstName">First Name *</label>
+              <input type="text" class="bk-ctrl" id="gFirstName" placeholder="First name" required autocomplete="given-name">
+            </div>
+            <div class="col-md-6">
+              <label class="bk-label" for="gLastName">Last Name *</label>
+              <input type="text" class="bk-ctrl" id="gLastName" placeholder="Last name" required autocomplete="family-name">
+            </div>
+            <div class="col-md-6">
+              <label class="bk-label" for="gEmail">Email Address *</label>
+              <input type="email" class="bk-ctrl" id="gEmail" placeholder="your@email.com" required autocomplete="email">
+            </div>
+            <div class="col-md-6">
+              <label class="bk-label" for="gPhone">Phone Number *</label>
+              <input type="tel" class="bk-ctrl" id="gPhone" placeholder="+63 XXX XXX XXXX" required autocomplete="tel">
+            </div>
+            <div class="col-12">
+              <label class="bk-label" for="gRequests">Special Requests</label>
+              <textarea class="bk-ctrl" id="gRequests" rows="3" placeholder="Late check-in, bed preference, special occasions..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="bk-panel mb-4" id="submitBlock">
+          <p class="form-note mb-3"><i class="bi bi-info-circle me-2 text-gold"></i>By clicking "Proceed to
+            Payment", you agree to our <a href="terms.html">Terms &amp; Conditions</a> and
+            <a href="privacy.html">Privacy Policy</a>.</p>
+          <button type="button" id="bookBtn" class="btn-lux btn-lux--gold w-100" onclick="submitBooking()">Proceed to Payment</button>
+          <p id="bookError" class="bk-form-err" role="alert"></p>
+          <p class="form-note text-center mt-3 mb-0"><i class="bi bi-lock-fill me-1"></i> Secure 256-bit encrypted connection</p>
+        </div>
+
+        <!-- Step 4: Payment -->
+        <div class="bk-panel mb-4" id="paymentStep" style="display:none;">
+          <h3><span class="text-gold me-2">04.</span>Payment Method</h3>
+          <p style="font-size:13.5px;color:var(--text-light);">Booking request
+            <strong id="payRef" class="text-gold"></strong> created. Total due:
+            <strong id="payTotal" style="color:var(--primary);"></strong>.
+            Select a payment method to view the account details:</p>
+          <p id="payProvisional" class="bk-form-err show" style="display:none;background:#fdf6e3;border-color:var(--gold);color:var(--primary);">
+            <i class="bi bi-info-circle me-2"></i>This is a provisional reservation request. Our reservations
+            team will verify your payment and confirm availability within 24 hours.</p>
+
+          <div class="pay-grid">
+            <label class="pay-card" onclick="pickPayMethod(this, 'bank_transfer')">
+              <input type="radio" name="payMethod" value="bank_transfer" hidden>
+              <span class="pay-ico"><i class="bi bi-bank"></i></span>
+              <span class="pay-name">Bank Transfer</span>
+              <div class="pay-sub">Direct deposit / online banking</div>
+            </label>
+            <label class="pay-card" onclick="pickPayMethod(this, 'gcash')">
+              <input type="radio" name="payMethod" value="gcash" hidden>
+              <span class="pay-ico"><i class="bi bi-phone"></i></span>
+              <span class="pay-name">GCash</span>
+              <div class="pay-sub">Send via GCash app</div>
+            </label>
+            <label class="pay-card" onclick="pickPayMethod(this, 'qr_code')" data-pay-show="qr_image">
+              <input type="radio" name="payMethod" value="qr_code" hidden>
+              <span class="pay-ico"><i class="bi bi-qr-code"></i></span>
+              <span class="pay-name">QR Code</span>
+              <div class="pay-sub">Scan with your app</div>
+            </label>
+          </div>
+
+          <div class="pay-details" id="bankDetails">
+            <div class="pd-row"><span class="pd-label">Bank</span><span class="pd-value" data-pay="bank_name"></span></div>
+            <div class="pd-row"><span class="pd-label">Account Name</span><span class="pd-value" data-pay="bank_account_name"></span></div>
+            <div class="pd-row"><span class="pd-label">Account Number</span><span class="pd-value"><span data-pay="bank_account_number"></span><button type="button" class="copy-btn" onclick="copyPayVal(this,'bank_account_number')">Copy</button></span></div>
+            <div class="pd-row"><span class="pd-label">Branch</span><span class="pd-value" data-pay="bank_branch"></span></div>
+          </div>
+
+          <div class="pay-details" id="gcashDetails">
+            <div class="pd-row"><span class="pd-label">Account Name</span><span class="pd-value" data-pay="gcash_name"></span></div>
+            <div class="pd-row"><span class="pd-label">GCash Number</span><span class="pd-value"><span data-pay="gcash_number"></span><button type="button" class="copy-btn" onclick="copyPayVal(this,'gcash_number')">Copy</button></span></div>
+          </div>
+
+          <div class="pay-details" id="qrDetails" style="text-align:center;">
+            <img data-pay-img="qr_image" data-local-src="assets/images/payment-qr.jpg" src="assets/images/payment-qr.jpg" alt="Payment QR Code" style="max-width:230px;width:100%;border:8px solid #fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);cursor:zoom-in;">
+            <div class="form-note mt-2"><i class="bi bi-zoom-in"></i> Tap to enlarge</div>
+            <div class="pd-row" style="justify-content:center;border-bottom:none;"><span class="pd-value" data-pay="qr_note" style="color:var(--text-light);font-weight:400;"></span></div>
+          </div>
+        </div>
+
+        <!-- Step 5: Proof of payment -->
+        <div class="bk-panel mb-4" id="proofStep" style="display:none;">
+          <h3><span class="text-gold me-2">05.</span>Upload Proof of Payment</h3>
+          <p style="font-size:13.5px;color:var(--text-light);">After sending your payment, upload a screenshot or
+            photo of your transaction receipt (JPG, PNG, WEBP or PDF, max 8&nbsp;MB).</p>
+          <div class="proof-drop" id="proofDrop" onclick="document.getElementById('proofFile').click()">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <div style="font-weight:600;color:var(--primary);" id="proofLabel">Click to choose your payment screenshot</div>
+            <div class="form-note">JPG, PNG, WEBP or PDF · max 4 MB</div>
+            <img id="proofPreview" class="proof-preview" alt="Proof preview">
+          </div>
+          <input type="file" id="proofFile" accept=".jpg,.jpeg,.png,.webp,.pdf" hidden onchange="proofFileChosen(this)">
+          <button type="button" id="proofBtn" class="btn-lux btn-lux--gold w-100 mt-3" onclick="submitProof()">Submit Proof of Payment</button>
+          <p id="proofError" class="bk-form-err" role="alert"></p>
+        </div>
+
+        <!-- Success -->
+        <div class="bk-panel bk-success" id="successStep" style="display:none;">
+          <i class="bi bi-check-circle-fill ok-ico"></i>
+          <h3 class="mt-3">Payment Submitted</h3>
+          <p class="mx-auto" style="max-width:480px;color:var(--text-light);font-size:14px;">Thank you! Your booking
+            request <strong id="successRef" class="text-gold"></strong> and proof of payment have been received.
+            Our reservations team will verify your payment and confirm within 24 hours.</p>
+          <p id="successEmailNote" style="display:none;max-width:480px;margin:0 auto;font-size:13px;color:var(--text-light);">
+            To complete your request, please email your proof of payment to
+            <a href="mailto:reservations@taalvista-hotels.com">reservations@taalvista-hotels.com</a> quoting your
+            reference number. <a id="successMailto" href="#">Open email draft →</a></p>
+          <div class="bk-ref"><small>Booking Reference</small><strong id="successRefBig"></strong></div>
+          <div><a href="index.html" class="btn-lux btn-lux--outline">Back to Home</a></div>
+        </div>
+      </div>
+
+      <!-- Summary sidebar -->
+      <div class="col-lg-4">
+        <aside class="bk-summary">
+          <h4>Booking Summary</h4>
+          <div class="sum-row"><span class="k">Hotel</span><span class="v">Taal Vista Hotel</span></div>
+          <div class="sum-row" id="summaryRoom"><span class="k">Room</span><span class="v muted">Not selected</span></div>
+          <div class="sum-row" id="summaryCheckin"><span class="k">Check-In</span><span class="v muted">Select date</span></div>
+          <div class="sum-row" id="summaryCheckout"><span class="k">Check-Out</span><span class="v muted">Select date</span></div>
+          <div class="sum-row" id="summaryNights"><span class="k">Nights</span><span class="v muted">—</span></div>
+          <div class="sum-row" id="summaryGuests"><span class="k">Guests</span><span class="v">2 Adults, 0 Children</span></div>
+          <div class="sum-row sum-total" id="summaryTotal"><span class="k">Total <small style="color:var(--gold-light);">(50% promo)</small></span><span class="v muted">—</span></div>
+
+          <div class="sum-help">
+            <h4 style="border:none;padding-bottom:0;margin-bottom:8px;">Need Assistance?</h4>
+            <p style="font-size:12.5px;color:rgba(255,255,255,.7);">Our reservations team is available 24/7 to assist you.</p>
+            <a href="tel:+639178091254"><i class="bi bi-telephone"></i> +63 917 809 1254</a>
+            <a href="mailto:reservations@taalvista-hotels.com"><i class="bi bi-envelope"></i> reservations@taalvista-hotels.com</a>
+          </div>
+          <div class="sum-help">
+            <div class="sum-trust"><i class="bi bi-shield-check"></i> Best Rate Guarantee</div>
+            <div class="sum-trust"><i class="bi bi-arrow-counterclockwise"></i> Free Cancellation (72hrs)</div>
+            <div class="sum-trust"><i class="bi bi-headset"></i> 24/7 Support</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

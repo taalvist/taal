@@ -1,0 +1,88 @@
+/* ============================================================
+   TAAL VISTA HOTEL — Responsive rules
+   ============================================================ */
+
+@media (max-width: 1199.98px) {
+  .site-nav .nav-link { padding: 10px 7px !important; font-size: 10.5px; letter-spacing: 1.1px; }
+  .btn-book { padding: 12px 20px; }
+  .bookbar { grid-template-columns: 1fr 1fr 1fr; }
+  .bookbar-title { border-right: none; }
+  .bookbar .btn-lux { grid-column: 1 / -1; }
+  .gal-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 991.98px) {
+  .section { padding: 70px 0; }
+  .split { grid-template-columns: 1fr; gap: 54px; }
+  .split--rev > .split-media { order: 0; }
+  .split-media::after { inset: 16px -14px -14px 16px; }
+  .split--rev .split-media::after { inset: 16px 14px -14px -14px; }
+  .list-card, .list-card:nth-child(even) { grid-template-columns: 1fr; }
+  .list-card:nth-child(even) .list-card-img { order: 0; }
+  .list-card-img { min-height: 260px; }
+  .list-card-body { padding: 34px 28px; }
+  .fac-grid { grid-template-columns: repeat(2, 1fr); }
+  .villa-feats { grid-template-columns: repeat(2, 1fr); }
+  .hero { min-height: 86vh; }
+  .bookbar-wrap { margin-top: -40px; }
+  .bk-summary { position: static; margin-top: 36px; }
+  .rate-panel { position: static; margin-top: 34px; }
+  .how-grid { grid-template-columns: 1fr; }
+  .page-hero { padding: 120px 0 70px; }
+  .bk-panel { padding: 28px 22px; }
+  .contact-form-card { padding: 30px 24px; }
+  .pay-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767.98px) {
+  body { font-size: 14.5px; }
+  .topbar { display: none; }
+  .site-nav .container { min-height: 66px; }
+  .site-brand-mark { width: 40px; height: 40px; flex-basis: 40px; font-size: 15px; }
+  .site-brand-name { font-size: 14px; }
+  .hero { min-height: 78vh; }
+  .hero-title { font-size: 2.5rem; }
+  .hero-scroll { display: none; }
+  .bookbar { grid-template-columns: 1fr 1fr; padding: 24px 20px; gap: 14px; }
+  .bookbar-title { grid-column: 1 / -1; }
+  .bookbar .btn-lux { grid-column: 1 / -1; }
+  .gal-grid { grid-template-columns: repeat(2, 1fr); }
+  .gal-item--wide { grid-column: span 2; }
+  .fac-grid { grid-template-columns: 1fr; }
+  .villa-feats { grid-template-columns: 1fr; }
+  .check-list { grid-template-columns: 1fr; }
+  .amenity-grid { grid-template-columns: 1fr 1fr; }
+  .tv-cal-body { grid-template-columns: 1fr; }
+  .tv-cal-month + .tv-cal-month { border-left: none; border-top: 1px solid var(--border); }
+  .bk-steps { flex-wrap: wrap; }
+  .bk-step-tab { flex: 1 1 33%; font-size: 9px; padding: 10px 4px; }
+  .room-option { grid-template-columns: 1fr; gap: 12px; }
+  .room-option img { width: 100%; height: 170px; }
+  .ro-price { text-align: left; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .stat-row { gap: 28px; }
+  .cta-band { padding: 64px 0; }
+  .footer-top { padding: 56px 0 40px; }
+  .lightbox-btn { font-size: 30px; }
+  .lightbox-prev { left: 8px; }
+  .lightbox-next { right: 8px; }
+  .img-trio { grid-template-columns: 1fr; }
+  .img-trio .trio-main { grid-row: auto; }
+  .marquee-track span { font-size: 12px; letter-spacing: 3px; }
+}
+
+@media (max-width: 480px) {
+  .bookbar { grid-template-columns: 1fr; }
+  .gal-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .amenity-grid { grid-template-columns: 1fr; }
+  .hero-cta .btn-lux { width: 100%; }
+  .lux-card-actions { flex-direction: column; }
+  .lux-card-actions .btn-lux { width: 100%; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-bg { animation: none; }
+  .marquee-track { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
