@@ -1,7 +1,6 @@
 // Admin catch-all — serves every /admin/* route on Vercel.
 // Rewrites send /admin/(.*) here; slugs may carry a .php suffix
 // (same URLs as the XAMPP/PHP version).
-import bcrypt from 'bcryptjs';
 import { pool } from '../_lib/db.js';
 import { settingsAll, settingSet } from '../_lib/settings.js';
 import { html, redirect, parseForm, adminUser, setAdminCookie, clearAdminCookie, checkLogin } from '../_lib/http.js';
@@ -151,11 +150,9 @@ export default async function handler(req, res) {
         const KEYS = ['bank_name','bank_account_name','bank_account_number','bank_branch',
           'gcash_name','gcash_number','qr_note',
           'reservations_email','landline','mobile_number','whatsapp_number','address',
-          'facebook_url','instagram_url','youtube_url','twitter_url','tripadvisor_url',
-          'admin_email','smtp_host','smtp_port','smtp_user','smtp_pass','smtp_from','smtp_from_name'];
+          'facebook_url','instagram_url','youtube_url','twitter_url','tripadvisor_url'];
         for (const k of KEYS) {
           if (!(k in fields)) continue;
-          if (k === 'smtp_pass' && !fields[k]) continue;
           await settingSet(k, String(fields[k]).slice(0, 500));
         }
         if (files.qr_image?.data?.length && MIME_EXT[files.qr_image.mime]) {
@@ -164,21 +161,11 @@ export default async function handler(req, res) {
             [files.qr_image.data, files.qr_image.mime]);
           await settingSet('qr_image', 'api/qr.php');
         }
-        if (fields.new_password) {
-          if (String(fields.new_password).length < 8) {
-            setFlash(res, 'New password must be at least 8 characters.', true);
-          } else {
-            await pool().query('UPDATE admins SET password_hash = ? WHERE username = ?',
-              [bcrypt.hashSync(fields.new_password, 10), user]);
-            setFlash(res, 'Password updated.');
-          }
-        } else {
-          setFlash(res, 'Settings saved — changes are live on the website.');
-        }
+        setFlash(res, 'Settings saved — changes are live on the website.');
         return redirect(res, '/admin/settings.php');
       }
       const s = await settingsAll(true);
-      return html(res, V.layout({ title: 'Settings', active: 'settings', crumb: 'Payment · contact · social · email', ...ctx, body: V.settingsPage(s) }));
+      return html(res, V.layout({ title: 'Settings', active: 'settings', crumb: 'Payment · contact · social', ...ctx, body: V.settingsPage(s) }));
     }
 
     res.statusCode = 404;

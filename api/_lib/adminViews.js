@@ -332,10 +332,6 @@ export function settingsPage(s, flashMsg) {
             <div class="qr-preview"><img src="/${esc(s.qr_image)}?v=${Date.now()}" alt="QR"></div>` : ''}</div>
           <div style="grid-column:1/-1"><label class="f-label">QR caption</label>${inp('qr_note')}</div>
         </div></div></div>
-      <div class="card"><div class="card-head"><i class="bi bi-shield-lock"></i>Admin password</div>
-        <div class="card-body"><label class="f-label">New password</label>
-          <input type="password" name="new_password" class="f-input" minlength="8" autocomplete="new-password" placeholder="Leave blank to keep current">
-          <div class="f-hint">Minimum 8 characters.</div></div></div>
     </div>
     <div>
       <div class="card"><div class="card-head"><i class="bi bi-telephone"></i>Contact details <span class="sub">top bar · footer · contact page</span></div>
@@ -349,20 +345,6 @@ export function settingsPage(s, flashMsg) {
         </div></div></div>
       <div class="card"><div class="card-head"><i class="bi bi-share"></i>Social links <span class="sub">blank = icon hidden</span></div>
         <div class="card-body"><div class="f-grid">${social}</div></div></div>
-      <div class="card"><div class="card-head"><i class="bi bi-envelope-at"></i>Email notifications</div>
-        <div class="card-body"><div class="f-grid c2">
-          <div style="grid-column:1/-1"><label class="f-label">Notification email</label>${inp('admin_email')}
-            <div class="f-hint">Receives payment notifications with the proof attached.</div></div>
-          <div><label class="f-label">SMTP host</label>${inp('smtp_host', 'placeholder="smtp.gmail.com"')}</div>
-          <div><label class="f-label">Port</label>${inp('smtp_port')}</div>
-          <div><label class="f-label">SMTP username</label>${inp('smtp_user', 'placeholder="you@gmail.com"')}</div>
-          <div><label class="f-label">SMTP app password</label>
-            <input type="password" name="smtp_pass" class="f-input" placeholder="${s.smtp_pass ? '•••••••• (saved)' : 'Gmail App Password'}"></div>
-          <div><label class="f-label">From address</label>${inp('smtp_from')}</div>
-          <div><label class="f-label">From name</label>${inp('smtp_from_name')}</div>
-          <div style="grid-column:1/-1"><div class="f-hint">On Vercel, SMTP values also come from environment
-            variables — values saved here take precedence.</div></div>
-        </div></div></div>
     </div>
   </div>
   <div class="save-bar"><button class="btn-x btn-gold"><i class="bi bi-check2"></i>Save all settings</button>

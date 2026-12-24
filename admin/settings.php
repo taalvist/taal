@@ -7,7 +7,6 @@ $EDITABLE = [
      'gcash_name','gcash_number','qr_note'],
     ['reservations_email','landline','mobile_number','whatsapp_number','address'],
     ['facebook_url','instagram_url','youtube_url','twitter_url','tripadvisor_url'],
-    ['admin_email','smtp_host','smtp_port','smtp_user','smtp_pass','smtp_from','smtp_from_name'],
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -28,26 +27,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             setting_set('qr_image', 'uploads/qr-code.' . $ext);
         }
     }
-    if (!empty($_POST['new_password'])) {
-        if (strlen($_POST['new_password']) < 8) {
-            flash('err', 'New password must be at least 8 characters.');
-        } else {
-            $hash = password_hash($_POST['new_password'], PASSWORD_DEFAULT);
-            $st = db()->prepare('UPDATE admins SET password_hash = ? WHERE username = ?');
-            $u = $_SESSION[ADMIN_SESSION];
-            $st->bind_param('ss', $hash, $u);
-            $st->execute();
-            flash('ok', 'Password updated.');
-        }
-    } else {
-        flash('ok', 'Settings saved — changes are live on the website.');
-    }
+    flash('ok', 'Settings saved — changes are live on the website.');
     header('Location: settings.php'); exit;
 }
 
 $s = settings_all();
 function v($s, $k) { return e($s[$k] ?? ''); }
-admin_head('Settings', 'settings.php', 'Payment · contact · social · email');
+admin_head('Settings', 'settings.php', 'Payment · contact · social');
 ?>
 <div class="page-head">
   <div><h2>Settings</h2><div class="sub">Everything here updates the live website immediately — no redeploy needed</div></div>
@@ -85,14 +71,6 @@ admin_head('Settings', 'settings.php', 'Payment · contact · social · email');
       </div></div>
     </div>
 
-    <div class="card">
-      <div class="card-head"><i class="bi bi-shield-lock"></i>Admin password</div>
-      <div class="card-body">
-        <label class="f-label">New password</label>
-        <input type="password" name="new_password" class="f-input" minlength="8" autocomplete="new-password" placeholder="Leave blank to keep current">
-        <div class="f-hint">Minimum 8 characters.</div>
-      </div>
-    </div>
   </div>
 
   <div>
@@ -118,24 +96,6 @@ admin_head('Settings', 'settings.php', 'Payment · contact · social · email');
       </div></div>
     </div>
 
-    <div class="card">
-      <div class="card-head"><i class="bi bi-envelope-at"></i>Email notifications</div>
-      <div class="card-body"><div class="f-grid c2">
-        <div style="grid-column:1/-1"><label class="f-label">Notification email</label>
-          <input name="admin_email" class="f-input" value="<?= v($s,'admin_email') ?>">
-          <div class="f-hint">Receives payment notifications with the proof attached.</div></div>
-        <div><label class="f-label">SMTP host</label><input name="smtp_host" class="f-input" placeholder="smtp.gmail.com" value="<?= v($s,'smtp_host') ?>"></div>
-        <div><label class="f-label">Port</label><input name="smtp_port" class="f-input" value="<?= v($s,'smtp_port') ?>"></div>
-        <div><label class="f-label">SMTP username</label><input name="smtp_user" class="f-input" placeholder="you@gmail.com" value="<?= v($s,'smtp_user') ?>"></div>
-        <div><label class="f-label">SMTP app password</label>
-          <input type="password" name="smtp_pass" class="f-input" placeholder="<?= !empty($s['smtp_pass']) ? '•••••••• (saved)' : 'Gmail App Password' ?>"></div>
-        <div><label class="f-label">From address</label><input name="smtp_from" class="f-input" value="<?= v($s,'smtp_from') ?>"></div>
-        <div><label class="f-label">From name</label><input name="smtp_from_name" class="f-input" value="<?= v($s,'smtp_from_name') ?>"></div>
-        <div style="grid-column:1/-1"><div class="f-hint">
-          For Gmail use an <a href="https://support.google.com/accounts/answer/185833" target="_blank" style="color:var(--gold-dark)">App Password</a>
-          (requires 2-Step Verification). Without SMTP the server falls back to PHP mail().</div></div>
-      </div></div>
-    </div>
   </div>
 </div>
 
