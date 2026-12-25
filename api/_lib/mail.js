@@ -1,12 +1,13 @@
-// Email via nodemailer — Gmail SMTP (STARTTLS :587).
+// Email via nodemailer — SMTP (STARTTLS :587 or implicit SSL :465).
 import nodemailer from 'nodemailer';
 import { settingGet } from './settings.js';
 
 function transport() {
+  const port = Number(process.env.SMTP_PORT || 587);
   return nodemailer.createTransport({
     host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: false,
+    port,
+    secure: port === 465,
     auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
     connectionTimeout: 10_000,
   });
@@ -31,5 +32,9 @@ export async function sendMail({ to, subject, html, attachments = [] }) {
 }
 
 export async function adminEmail() {
-  return settingGet('admin_email', process.env.ADMIN_EMAIL || '');
+  const list = [
+    await settingGet('admin_email', process.env.ADMIN_EMAIL || ''),
+    await settingGet('reservations_email', ''),
+  ].map(s => String(s || '').trim()).filter(Boolean);
+  return [...new Set(list)].join(', ');
 }

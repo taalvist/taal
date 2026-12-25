@@ -20,6 +20,9 @@ function mail_cfg() {
 /* $attachments: [ ['name'=>.., 'type'=>.., 'data'=>binary] ] */
 function send_mail($to, $subject, $html, $attachments = []) {
     $cfg = mail_cfg();
+    $recipients = array_values(array_unique(array_filter(array_map('trim', (array)$to))));
+    if (!$recipients) return false;
+    $toHeader = implode(', ', $recipients);
     $boundary = '=_TVH_' . bin2hex(random_bytes(12));
     $headers  = 'MIME-Version: 1.0' . "\r\n";
     $headers .= 'From: ' . mail_encode_header($cfg['name']) . ' <' . $cfg['from'] . '>' . "\r\n";
@@ -41,11 +44,11 @@ function send_mail($to, $subject, $html, $attachments = []) {
     $body .= '--' . $boundary . '--' . "\r\n";
 
     if ($cfg['host'] && $cfg['user'] && $cfg['pass']) {
-        return smtp_send($cfg, $to, $subject, $headers, $body);
+        return smtp_send($cfg, $recipients, $toHeader, $subject, $headers, $body);
     }
     /* Fallback: PHP mail() — works if the host has a local MTA/sendmail. */
     $encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-    return @mail($to, $encSubject, $body, $headers);
+    return @mail($toHeader, $encSubject, $body, $headers);
 }
 
 function mail_encode_header($s) {
@@ -53,9 +56,10 @@ function mail_encode_header($s) {
 }
 
 /* Minimal SMTP client: EHLO → STARTTLS → AUTH LOGIN → DATA */
-function smtp_send($cfg, $to, $subject, $headers, $body) {
+function smtp_send($cfg, $recipients, $toHeader, $subject, $headers, $body) {
     $errno = 0; $errstr = '';
-    $fp = @fsockopen($cfg['host'], $cfg['port'], $errno, $errstr, 15);
+    $ssl = ((int)$cfg['port'] === 465);
+    $fp = @fsockopen(($ssl ? 'ssl://' : '') . $cfg['host'], $cfg['port'], $errno, $errstr, 15);
     if (!$fp) { error_log("SMTP connect failed: $errstr"); return false; }
     stream_set_timeout($fp, 15);
 
@@ -75,17 +79,21 @@ function smtp_send($cfg, $to, $subject, $headers, $body) {
     if (substr($read(), 0, 3) !== '220') { fclose($fp); return false; }
     $ehlo = 'EHLO ' . ($_SERVER['SERVER_NAME'] ?? 'localhost');
     $cmd($ehlo);
-    if (substr($cmd('STARTTLS'), 0, 3) !== '220') { fclose($fp); return false; }
-    if (!stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) { fclose($fp); return false; }
-    $cmd($ehlo);
+    if (!$ssl) {
+        if (substr($cmd('STARTTLS'), 0, 3) !== '220') { fclose($fp); return false; }
+        if (!stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) { fclose($fp); return false; }
+        $cmd($ehlo);
+    }
     if (substr($cmd('AUTH LOGIN'), 0, 3) !== '334') { fclose($fp); return false; }
     if (substr($cmd(base64_encode($cfg['user'])), 0, 3) !== '334') { fclose($fp); return false; }
     if (substr($cmd(base64_encode($cfg['pass'])), 0, 3) !== '235') { fclose($fp); return false; }
     $from = $cfg['user'];
     if (substr($cmd('MAIL FROM:<' . $from . '>'), 0, 3) !== '250') { fclose($fp); return false; }
-    if (substr($cmd('RCPT TO:<' . $to . '>'), 0, 3) !== '250') { fclose($fp); return false; }
+    foreach ($recipients as $rcpt) {
+        if (substr($cmd('RCPT TO:<' . $rcpt . '>'), 0, 3) !== '250') { fclose($fp); return false; }
+    }
     if (substr($cmd('DATA'), 0, 3) !== '354') { fclose($fp); return false; }
-    $msg = 'To: <' . $to . '>' . "\r\n"
+    $msg = 'To: ' . $toHeader . "\r\n"
          . 'Subject: ' . mail_encode_header($subject) . "\r\n"
          . $headers . "\r\n" . $body;
     fwrite($fp, $msg . "\r\n.\r\n");

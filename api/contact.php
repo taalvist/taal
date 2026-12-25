@@ -23,7 +23,8 @@ try {
     $st->bind_param('sssss', $name, $email, $phone, $subject, $message);
     $st->execute();
 
-    $adminEmail = setting_get('admin_email', 'troydates4@gmail.com');
+    $adminEmail = [setting_get('admin_email', 'troydates4@gmail.com'),
+                   setting_get('reservations_email', '')];
     $inner = '<p style="font-size:14px;color:#33463a;line-height:1.7;">A new message was sent through the website contact form.</p>'
         . email_rows(['From' => e($name), 'Email' => e($email), 'Phone' => e($phone ?: '—'), 'Subject' => e($subject)])
         . '<div style="background:#FAF7F2;border:1px solid #ece5d8;padding:16px 18px;font-size:14px;color:#33463a;line-height:1.7;">'

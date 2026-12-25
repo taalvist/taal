@@ -51,7 +51,8 @@ try {
 
     /* --- emails --- */
     $b['payment_method_label'] = $METHODS[$method];
-    $adminEmail = setting_get('admin_email', 'troydates4@gmail.com');
+    $adminEmail = [setting_get('admin_email', 'troydates4@gmail.com'),
+                   setting_get('reservations_email', '')];
 
     @send_mail($b['email'], 'Booking Request Received — ' . $ref, guest_booking_email($b));
 
